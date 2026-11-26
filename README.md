@@ -2,6 +2,8 @@
 
 Projeto Integrador de Ciência da Computação (UNINOVE, 2026.2). Portal educativo de segurança digital com verificador de links, simulado individual e uma arena de quiz multiplayer com ranking, usando SQLite.
 
+**Demonstração online:** https://secure-grupo7.onrender.com/ (hospedagem gratuita: o primeiro acesso após um período parado pode levar cerca de um minuto, e partidas e ranking são apagados quando o serviço reinicia).
+
 ## O que o projeto tem
 
 - **Portal** (`/`): verificador de links e mensagens suspeitas, simulado individual, teste de senhas e 2FA, orientações sobre golpes, phishing, LGPD e canais de denúncia, e controles de acessibilidade (tamanho da fonte, alto contraste, tema claro/escuro).
