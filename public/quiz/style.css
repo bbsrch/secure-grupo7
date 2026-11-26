@@ -1,0 +1,507 @@
+
+/* =========================================
+   SECURE — IDENTIDADE VISUAL OFICIAL
+========================================= */
+
+:root {
+    --rosa: #F5E6E8;
+    --roxo: #A243AC;
+    --azul-escuro: #1C1C85;
+    --azul-medio: #4D7EA8;
+    --azul-claro: #7192BE;
+    --texto: #252540;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background: #fbf9fc;
+}
+
+.pagina {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* =========================================
+   APRESENTAÇÃO — LADO ESQUERDO
+========================================= */
+
+.apresentacao {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 48px clamp(30px, 6vw, 94px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.marca {
+    font-weight: bold;
+    font-size: 24px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.simbolo {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--roxo);
+    border-radius: 9px;
+    font-size: 22px;
+    letter-spacing: 0;
+}
+
+.texto-apresentacao {
+    max-width: 570px;
+    padding: 70px 0;
+}
+
+.etiqueta {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #e9c5ed;
+}
+
+h1 {
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.13;
+    letter-spacing: -1.7px;
+    margin: 19px 0;
+}
+
+.texto-apresentacao p {
+    color: #dedff4;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.regras {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.regras span {
+    color: #f7ecf8;
+    border: 1px solid #6262ab;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 13px;
+}
+
+.rodape-lateral {
+    font-size: 12px;
+    color: #c0c3e8;
+}
+
+/* =========================================
+   ÁREA INTERATIVA — LADO DIREITO
+========================================= */
+
+.area-entrada {
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cartao {
+    background: white;
+    width: min(100%, 440px);
+    border: 1px solid #eae5f0;
+    border-radius: 18px;
+    padding: clamp(26px, 4vw, 42px);
+    box-shadow: 0 12px 35px rgba(25, 29, 86, .07);
+}
+
+.icone-card {
+    width: 46px;
+    height: 46px;
+    background: var(--rosa);
+    color: var(--roxo);
+    font-size: 26px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+}
+
+.passo {
+    color: var(--roxo);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+h2 {
+    color: var(--azul-escuro);
+    font-size: 30px;
+    margin: 12px 0;
+    letter-spacing: -.6px;
+}
+
+.descricao {
+    line-height: 1.65;
+    color: #62627b;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    color: var(--azul-escuro);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    height: 51px;
+    padding: 0 15px;
+    border: 1px solid #cbd0e1;
+    border-radius: 9px;
+    background: #fff;
+    font: inherit;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--roxo);
+    box-shadow: 0 0 0 3px rgba(162, 67, 172, .13);
+}
+
+input.invalido {
+    border-color: #ba344b;
+}
+
+.erro {
+    color: #ba344b;
+    min-height: 19px;
+    margin: 7px 0 4px;
+    font-size: 12px;
+}
+
+button {
+    width: 100%;
+    background: var(--azul-escuro);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    height: 51px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+    transition: background .2s, opacity .2s;
+}
+
+button:hover {
+    background: #3333a1;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--roxo);
+    outline-offset: 3px;
+}
+
+.aviso {
+    color: #79798a;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.observacao {
+    font-size: 12px;
+    color: #7e7e8c;
+    text-align: center;
+    max-width: 360px;
+    line-height: 1.5;
+    margin-top: 20px;
+}
+
+.escondido {
+    display: none !important;
+}
+
+.sucesso {
+    color: #28715e;
+    background: #e7f5ef;
+}
+
+.botao-secundario {
+    background: #f2eff9;
+    color: var(--azul-escuro);
+}
+
+.botao-secundario:hover {
+    background: #e7e0f3;
+}
+
+/* =========================================
+   SELEÇÃO DE SALAS — NOVA ETAPA
+========================================= */
+
+.cartao-salas {
+    width: min(100%, 520px);
+}
+
+.cartao-salas .descricao strong {
+    color: var(--azul-escuro);
+}
+
+.cabecalho-salas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cabecalho-salas h3 {
+    color: var(--azul-escuro);
+    font-size: 16px;
+    margin: 0;
+}
+
+.botao-atualizar {
+    width: auto;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #ded9ed;
+    border-radius: 7px;
+    color: var(--azul-escuro);
+    background: #f7f5fc;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.botao-atualizar:hover {
+    background: #ebe7f5;
+}
+
+.lista-salas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 310px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+    padding-right: 3px;
+}
+
+.lista-salas > .descricao {
+    margin: 8px 0;
+}
+
+/* Cada sala disponível */
+
+.item-sala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid #e4e1ee;
+    border-radius: 11px;
+    background: #fcfbff;
+    transition: border-color .2s, background .2s;
+}
+
+.item-sala:hover {
+    border-color: var(--azul-claro);
+    background: #f8f7fd;
+}
+
+.info-sala {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-sala h3 {
+    font-size: 16px;
+    color: var(--azul-escuro);
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.status-sala {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #28715e;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0 0 7px;
+}
+
+.status-sala::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #30a67b;
+    flex-shrink: 0;
+}
+
+.quantidade-sala {
+    font-size: 12px;
+    color: #79798a;
+    margin: 0;
+}
+
+.botao-sala {
+    flex-shrink: 0;
+    width: auto;
+    min-width: 92px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Criar nova sala */
+
+#botaoCriarSala {
+    background: var(--azul-escuro);
+    margin-top: 4px;
+}
+
+#botaoCriarSala:hover {
+    background: #3333a1;
+}
+
+#voltarIdentificacao {
+    margin-top: 11px;
+}
+
+/* =========================================
+   SALA DE ESPERA
+========================================= */
+
+#cartaoEspera .descricao strong {
+    color: var(--azul-escuro);
+    font-weight: bold;
+}
+
+#mensagemEspera {
+    background: #e7f5ef;
+    color: #28715e;
+    border-radius: 9px;
+    padding: 14px;
+    margin-top: 22px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 800px) {
+    .pagina {
+        grid-template-columns: 1fr;
+    }
+
+    .apresentacao {
+        min-height: 330px;
+        padding: 26px 24px;
+    }
+
+    .texto-apresentacao {
+        padding: 35px 0 12px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    .texto-apresentacao p {
+        font-size: 15px;
+    }
+
+    .rodape-lateral {
+        display: none;
+    }
+
+    .area-entrada {
+        padding: 30px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cartao {
+        padding: 26px 22px;
+    }
+
+    .cartao-salas {
+        width: 100%;
+    }
+
+    .cabecalho-salas h3 {
+        font-size: 14px;
+    }
+
+    .item-sala {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .info-sala h3 {
+        font-size: 14px;
+    }
+
+    .botao-sala {
+        min-width: 72px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .texto-apresentacao h1 {
+        font-size: 34px;
+    }
+}
+
+/* Complementos somente nas etapas novas; entrada original intacta. */
+#cartaoPartida, #cartaoRanking { width: min(100%, 540px); }
+.cronometro-pergunta {display:flex; justify-content:space-between; align-items:center; color:var(--azul-escuro); font-size:13px; margin-top:20px;}
+.cronometro-pergunta strong {font-size:20px;}
+#barraPergunta {width:100%; height:9px; accent-color:var(--roxo); margin:8px 0;}
+#enunciadoPergunta {font-size:19px; line-height:1.45; color:var(--azul-escuro);}
+.alternativas-pergunta {display:grid; gap:10px;}
+.alternativas-pergunta button {height:auto; min-height:50px; padding:12px 14px; text-align:left; justify-content:flex-start; line-height:1.4; background:#f2eff9; color:var(--azul-escuro); border:1px solid #eae5f0;}
+.alternativas-pergunta button:hover, .alternativas-pergunta button.escolhida {background:var(--azul-escuro);color:white;}
+.alternativas-pergunta button.escolhida:disabled {opacity:1;}
+.podio-ranking {display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:8px; margin:20px 0;}
+.podio-item {display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:12px 6px; background:#f2eff9; border-radius:10px; overflow-wrap:anywhere;}
+.podio-item span {font-size:28px;} .podio-item small {color:var(--azul-escuro);font-weight:bold;}
+.podio-item.lugar-1 {background:var(--azul-escuro);color:white;} .podio-item.lugar-1 small {color:white;}
+.lista-ranking {list-style:none; padding:0; margin:12px 0 24px;}
+.lista-ranking li {padding:12px 0;border-bottom:1px solid #eae5f0;display:grid; gap:5px;overflow-wrap:anywhere;}
+.lista-ranking li span {font-size:12px;color:#79798a;}
+
+.link-portal { color: inherit; text-decoration: underline; display: inline-block; margin-top: 8px; }
+.link-portal:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

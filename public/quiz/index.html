@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SECURE | Quiz Interativo</title>
+
+    <link rel="stylesheet" href="/quiz/style.css">
+
+    <script
+        src="/socket.io/socket.io.js"
+        defer
+    ></script>
+
+    <script src="/quiz/script.js" defer></script>
+</head>
+
+<body>
+    <main class="pagina">
+
+        <!-- APRESENTAÇÃO -->
+        <section
+            class="apresentacao"
+            aria-label="Sobre o SECURE"
+        >
+
+            <div class="marca">
+                <span
+                    class="simbolo"
+                    aria-hidden="true"
+                >S</span>
+                SECURE
+            </div>
+
+            <div class="texto-apresentacao">
+
+                <span class="etiqueta">
+                    QUIZ INTERATIVO
+                </span>
+
+                <h1>
+                    Você consegue identificar
+                    um golpe virtual?
+                </h1>
+
+                <p>
+                    Teste seus conhecimentos em situações
+                    do dia a dia, responda às perguntas
+                    e dispute pontos com outros participantes.
+                </p>
+
+                <div class="regras">
+                    <span>✓ 100 pontos por acerto</span>
+                    <span>✓ Até 50 pontos de bônus por rapidez</span>
+                </div>
+
+            </div>
+
+            <p class="rodape-lateral">
+                SECURE · Aprenda a se proteger na internet.<br>
+                <a href="/" class="link-portal">← Voltar ao Portal de Segurança Digital</a>
+            </p>
+
+        </section>
+
+        <!-- ÁREA INTERATIVA -->
+        <section
+            class="area-entrada"
+            aria-label="Participação no quiz"
+        >
+
+            <!-- ETAPA 1: IDENTIFICAÇÃO -->
+            <div
+                class="cartao"
+                id="cartaoEntrada"
+            >
+
+                <div
+                    class="icone-card"
+                    aria-hidden="true"
+                >↗</div>
+
+                <p class="passo">
+                    PASSO 01 · IDENTIFICAÇÃO
+                </p>
+
+                <h2>Entre na disputa</h2>
+
+                <p class="descricao">
+                    Digite um apelido fictício para participar.
+                    Você não precisa criar uma conta.
+                </p>
+
+                <form id="formEntrada" novalidate>
+
+                    <label for="nome">Seu nome</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Ex.: Ana Silva"
+                        maxlength="40"
+                        autocomplete="name"
+                        required
+                        aria-describedby="mensagemErro"
+                    >
+
+                    <p
+                        class="erro"
+                        id="mensagemErro"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        type="submit"
+                        id="botaoEntrar"
+                    >
+                        Continuar
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+                <p class="aviso">
+                    Seu apelido ficará visível aos demais jogadores e será utilizado para identificar
+                    você na competição.
+                </p>
+
+            </div>
+
+            <!-- ETAPA 2: ESCOLHER QUIZ -->
+            <div
+                class="cartao cartao-salas escondido"
+                id="cartaoQuizzes"
+            >
+
+                <div
+                    class="icone-card"
+                    aria-hidden="true"
+                >⌘</div>
+
+                <p class="passo">
+                    PASSO 02 · ESCOLHER QUIZ
+                </p>
+
+                <h2>Escolha seu desafio</h2>
+
+                <p class="descricao">
+                    Olá, <strong id="nomeJogador"></strong>!
+                    Selecione um quiz para competir
+                    com outros participantes.
+                </p>
+
+                <div class="cabecalho-salas">
+
+                    <h3>Quizzes disponíveis</h3>
+
+                    <button
+                        type="button"
+                        id="atualizarQuizzes"
+                        class="botao-atualizar"
+                    >
+                        ↻ Atualizar
+                    </button>
+
+                </div>
+
+                <div
+                    id="listaQuizzes"
+                    class="lista-salas"
+                    aria-live="polite"
+                >
+                    <p class="descricao">
+                        Carregando quizzes...
+                    </p>
+                </div>
+
+                <p
+                    class="erro"
+                    id="erroQuizzes"
+                    role="alert"
+                    aria-live="polite"
+                ></p>
+
+                <button
+                    type="button"
+                    id="voltarIdentificacao"
+                    class="botao-secundario"
+                >
+                    ← Voltar
+                </button>
+
+            </div>
+
+            <!-- ETAPA 3: SALA DE ESPERA -->
+            <div
+                class="cartao escondido"
+                id="cartaoEspera"
+            >
+
+                <div
+                    class="icone-card sucesso"
+                    aria-hidden="true"
+                >✓</div>
+
+                <p class="passo">
+                    PASSO 03 · SALA DE ESPERA
+                </p>
+
+                <h2>Prepare-se para jogar</h2>
+
+                <p class="descricao">
+                    Quiz selecionado:
+                </p>
+
+                <h3 id="tituloQuizAtual">
+                    Carregando quiz...
+                </h3>
+
+                <!-- JOGADORES CONECTADOS -->
+                <div
+                    class="indicador-online"
+                    aria-live="polite"
+                >
+
+                    <span
+                        class="ponto-online"
+                        aria-hidden="true"
+                    >●</span>
+
+                    <strong id="quantidadeOnline">
+                        0 de 10
+                    </strong>
+
+                    <span>jogadores online</span>
+
+                </div>
+
+                <p class="descricao">
+                    <strong id="quantidadeProntos">
+                        0 de 0
+                    </strong>
+                    jogadores prontos
+                </p>
+
+                <!-- CRONÔMETRO DE 3 MINUTOS -->
+                <div
+                    id="areaCronometro"
+                    class="escondido"
+                    aria-label="Contagem regressiva da partida"
+                >
+
+                    <div
+                        style="
+                            margin: 20px 0;
+                            padding: 24px 16px;
+                            border-radius: 14px;
+                            background: #F4F1F7;
+                            text-align: center;
+                        "
+                    >
+
+                        <p
+                            style="
+                                margin: 0 0 10px;
+                                font-size: 12px;
+                                font-weight: 700;
+                                letter-spacing: 1px;
+                                color: #1C1C85;
+                            "
+                        >
+                            A PARTIDA COMEÇA EM
+                        </p>
+
+                        <div
+                            id="tempoRestante"
+                            role="timer"
+                            aria-label="Tempo restante para iniciar"
+                            style="
+                                font-size: 48px;
+                                font-weight: 800;
+                                line-height: 1.2;
+                                color: #1C1C85;
+                                font-variant-numeric: tabular-nums;
+                            "
+                        >
+                            03:00
+                        </div>
+
+                        <p
+                            id="textoCronometro"
+                            style="
+                                margin: 10px 0 0;
+                                font-size: 13px;
+                                color: #666;
+                            "
+                        >
+                            Todos estão prontos!
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- LISTA DE PARTICIPANTES -->
+                <div class="cabecalho-salas">
+                    <h3>Participantes</h3>
+                </div>
+
+                <div
+                    id="listaParticipantes"
+                    class="lista-salas"
+                    aria-live="polite"
+                >
+
+                    <p class="descricao">
+                        Aguardando participantes...
+                    </p>
+
+                </div>
+
+                <!-- MENSAGENS DA SALA -->
+                <p
+                    class="aviso"
+                    id="mensagemEspera"
+                    aria-live="polite"
+                >
+                    Aguardando jogadores.
+                </p>
+
+                <!-- CONFIRMAÇÃO DE PRONTIDÃO -->
+                <button
+                    type="button"
+                    id="botaoPronto"
+                    disabled
+                >
+                    Estou pronto ✓
+                </button>
+
+                <button
+                    type="button"
+                    id="botaoSairQuiz"
+                    class="botao-secundario"
+                >
+                    ← Escolher outro quiz
+                </button>
+
+            </div>
+
+            <!-- ETAPA 4: PARTIDA (integrada com SQLite) -->
+            <div class="cartao escondido" id="cartaoPartida">
+                <div class="icone-card sucesso" aria-hidden="true">▶</div>
+                <p class="passo" id="progressoPergunta">PASSO 04 · PARTIDA</p>
+                <h2 id="tituloQuizPartida">Quiz SECURE</h2>
+                <div class="cronometro-pergunta"><span>Tempo restante</span><strong id="relogioPergunta">30s</strong></div>
+                <progress id="barraPergunta" max="100" value="100" aria-label="Tempo restante"></progress>
+                <h3 id="enunciadoPergunta" aria-live="polite">Aguardando pergunta...</h3>
+                <div id="alternativasPergunta" class="alternativas-pergunta"></div>
+                <p class="aviso" id="mensagemPartida" aria-live="polite"></p>
+            </div>
+            <!-- ETAPA 5: RANKING REAL -->
+            <div class="cartao escondido" id="cartaoRanking">
+                <div class="icone-card" aria-hidden="true">🏆</div>
+                <p class="passo">PASSO 05 · RESULTADO</p>
+                <h2>Ranking final</h2>
+                <p class="descricao" id="resumoRanking"></p>
+                <div id="podioRanking" class="podio-ranking"></div>
+                <h3>Classificação geral</h3>
+                <ol id="listaRanking" class="lista-ranking"></ol>
+                <button type="button" id="jogarNovamente">Jogar novamente →</button>
+            </div>
+
+            <!-- RODAPÉ -->
+            <p
+                class="observacao"
+                id="observacaoSistema"
+            >
+                SECURE · Quiz interativo de segurança digital.
+            </p>
+
+        </section>
+    </main>
+</body>
+</html>

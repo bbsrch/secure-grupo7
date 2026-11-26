@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portal de Segurança Digital — Verificador de links suspeitos, simulado cronometrado de prevenção a golpes, teste de senhas e canais oficiais de denúncia.">
+  <title>Portal de Segurança Digital | Triagem de Links e Prevenção a Fraudes</title>
+  <link rel="stylesheet" href="/portal/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Faixa superior exclusiva com a paleta institucional -->
+  <div class="palette-stripe" aria-hidden="true"></div>
+
+  <!-- Barra de acessibilidade e utilidades -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-badge">SEGURANÇA CIBERNÉTICA</span>
+        <span class="topbar-tag">Portal Preventivo • Uso Institucional e Corporativo</span>
+      </div>
+      <div class="topbar-actions" role="group" aria-label="Ferramentas de acessibilidade">
+        <button type="button" id="font-dec" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A-</button>
+        <button type="button" id="font-inc" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
+        <button type="button" id="contrast-toggle" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="theme-toggle" aria-label="Alternar tema claro ou escuro">Tema escuro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho principal -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="badge-box" aria-hidden="true">
+          <svg class="badge" viewBox="0 0 48 48" width="42" height="42">
+            <path d="M24 4 L40 10 V23 C40 33.5 33 41 24 44 C15 41 8 33.5 8 23 V10 Z" fill="currentColor" opacity="0.14"/>
+            <path d="M24 4 L40 10 V23 C40 33.5 33 41 24 44 C15 41 8 33.5 8 23 V10 Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M16.5 23.5 L21.5 28.5 L32 17.5" fill="none" stroke="#A243AC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-kicker">SISTEMA DE TRIAGEM E CONSCIENTIZAÇÃO DIGITAL</span>
+          <h1>Portal de Segurança Digital</h1>
+          <p>Análise de links suspeitos, simulado cronometrado anti-golpes e protocolos de resposta</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="status-pill" aria-label="Status da base heurística">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Motor Heurístico Ativo</span>
+        </div>
+        <span class="privacy-note">Verificador local • Arena conectada ao servidor</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegação principal -->
+  <nav class="mainnav" aria-label="Navegação principal">
+    <div class="wrap">
+      <ul>
+        <li>
+          <a class="nav-link" href="#inicio">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Verificador de Links</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#quiz">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><polyline points="12 7 12 12 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Quiz Cronometrado</span>
+            <span class="nav-pill">A–E</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#golpes">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+            <span>Golpes e Phishing</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#senhas">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            <span>Senhas e 2FA</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#dados">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            <span>Proteção de Dados</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/quiz">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            <span>Arena Multiplayer</span>
+            <span class="nav-pill">AO VIVO</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#denuncie">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            <span>Denuncie</span>
+          </a>
+        </li>
+        <li><a class="nav-link" href="/portal/manual.html"><span>Como utilizar o SECURE</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+    <div class="wrap">
+
+      <!-- =========================================================
+           SEÇÃO 1: INÍCIO + VERIFICADOR INTERATIVO
+      ========================================================= -->
+      <section id="inicio" class="view">
+        <div class="hero">
+          <div class="hero-top">
+            <span class="hero-badge">TRIAGEM PREVENTIVA INSTANTÂNEA</span>
+            <span class="hero-subbadge">Inspeção de URLs, domínios e gatilhos de engenharia social</span>
+          </div>
+          <h2>Recebeu um link ou mensagem suspeita? Verifique antes de clicar.</h2>
+          <p>Cole abaixo o endereço de um site (URL) ou a mensagem completa recebida por WhatsApp, SMS ou e-mail para identificar sinais de falsificação, encurtadores ocultos e gatilhos de golpe.</p>
+
+          <!-- Formulário do Verificador -->
+          <form id="scanner-form" class="scanner-box" novalidate>
+            <label for="url-input" class="scanner-label">Cole o link ou o texto da mensagem suspeita:</label>
+            <div class="scanner-input-group">
+              <input
+                type="text"
+                id="url-input"
+                name="url-input"
+                placeholder="Ex.: https://atualizacao-cadastral-gov.xyz ou cole a mensagem recebida..."
+                autocomplete="off"
+                spellcheck="false"
+                required
+              >
+              <button type="submit" class="btn btn-scan" id="scan-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span>Verificar Agora</span>
+              </button>
+            </div>
+
+            <div class="scanner-footer">
+              <div class="sample-buttons" aria-label="Exemplos rápidos para demonstração">
+                <span>Testar exemplo:</span>
+                <button type="button" class="chip-btn" data-sample="https://www.gov.br/pt-br">Site Oficial (.gov.br)</button>
+                <button type="button" class="chip-btn" data-sample="https://bit.ly/resgate-beneficio-2026">Link Encurtado</button>
+                <button type="button" class="chip-btn" data-sample="URGENTE: Seu CPF possui pendencia fiscal. Regularize agora em http://receita-regulariza-cpf.xyz/pix para evitar bloqueio.">Golpe Falso Órgão</button>
+              </div>
+              <button type="button" class="link-clear" id="clear-scan" hidden>Limpar campo</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Barra de carregamento da análise -->
+        <div id="scan-progress" class="scan-progress" hidden aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <strong id="progress-title">Iniciando inspeção técnica...</strong>
+            <p id="progress-step">Analisando estrutura do domínio, protocolo de segurança e padrões de fraude.</p>
+          </div>
+        </div>
+
+        <!-- Resultado da análise -->
+        <div id="scan-result" class="result-panel" hidden aria-live="polite"></div>
+
+        <!-- Histórico recente da sessão -->
+        <div id="history-box" class="history-box" hidden>
+          <div class="history-header">
+            <h3>Verificações recentes nesta sessão</h3>
+            <button type="button" class="link-clear" id="clear-history">Limpar histórico</button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+
+        <!-- Banner Destaque para o Quiz Interativo -->
+        <div class="quiz-promo-banner">
+          <div class="quiz-promo-content">
+            <span class="promo-kicker">SIMULADO CRONOMETRADO • OPÇÕES A–E</span>
+            <h3>Teste seus reflexos contra golpes digitais em tempo real</h3>
+            <p>Responda a 7 cenários reais com timer por questão. Selecione sua alternativa, confirme sua escolha antes que o tempo acabe e veja o gabarito técnico comentado.</p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+            <a href="/quiz" class="btn btn-accent">Entrar na Arena Multiplayer</a>
+            <a href="#quiz" class="btn btn-outline-dark" style="background:#FFFFFF; color:#1C1C85; border-color:#FFFFFF;">Simulado Individual</a>
+          </div>
+        </div>
+
+        <div class="stat">
+          <strong>Panorama de ameaças digitais:</strong> Segundo levantamentos da Global Anti-Scam Alliance (GASA), o Brasil registra dezenas de bilhões de tentativas de golpes digitais por ano — sendo o phishing por links falsos em mensagens instantâneas e e-mails corporativos o principal vetor de ataque.
+        </div>
+
+        <h2>Módulos de Orientação e Ferramentas</h2>
+        <div class="grid">
+          <a class="card" href="#quiz">
+            <span class="card-tag">DESAFIO COM TIMER</span>
+            <strong>Quiz Interativo (A–E)</strong>
+            <span>Simulado com contagem regressiva e confirmação de resposta para treinar sua equipe.</span>
+          </a>
+          <a class="card" href="#golpes">
+            <span class="card-tag">GUIA PRÁTICO</span>
+            <strong>Golpes e phishing</strong>
+            <span>Identifique mensagens falsas, QR Codes adulterados e plano de contenção imediata.</span>
+          </a>
+          <a class="card" href="#senhas">
+            <span class="card-tag">TESTADOR LOCAL</span>
+            <strong>Senhas e 2FA</strong>
+            <span>Avalie a resistência da sua senha e configure a verificação em duas etapas.</span>
+          </a>
+          <a class="card" href="#denuncie">
+            <span class="card-tag">RESPOSTA RÁPIDA</span>
+            <strong>Canais de denúncia</strong>
+            <span>Contatos oficiais para registrar ocorrência, acionar o MED Pix e proteger seu CPF.</span>
+          </a>
+        </div>
+
+        <h2>Alertas de Golpes Mais Frequentes</h2>
+        <ul class="list-plain">
+          <li>
+            <strong>Falsa central bancária e atualização de token:</strong> links enviados por SMS ou WhatsApp imitando bancos e pedindo sincronização ou acesso remoto.
+          </li>
+          <li>
+            <strong>Taxas falsas de encomendas e órgãos públicos:</strong> cobranças via Pix alegando bloqueio de CPF, CNH ou pacote retido na alfândega.
+          </li>
+          <li>
+            <strong>QR Code adulterado em estabelecimentos:</strong> etiquetas coladas por cima de placas originais de pagamento em estacionamentos e comércios.
+          </li>
+          <li>
+            <strong>Clonagem de voz e perfil corporativo:</strong> mensagens urgentes fingindo ser gestores, TI ou familiares solicitando transferências ou códigos.
+          </li>
+        </ul>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 2: QUIZ INTERATIVO COM TIMER (OPÇÕES A, B, C, D, E)
+      ========================================================= -->
+      <section id="quiz" class="view" hidden>
+        <div class="section-header-block">
+          <span class="section-kicker">TREINAMENTO DE CONSCIENTIZAÇÃO • TEMPO LIMITADO</span>
+          <h2>Quiz Interativo de Segurança Digital</h2>
+          <p>Você tem <strong>30 segundos</strong> por questão para analisar o cenário e selecionar entre <strong>A, B, C, D ou E</strong>. Escolha uma opção e clique em <strong>Confirmar Resposta</strong> antes que o cronômetro zere.</p>
+        </div>
+
+        <!-- Container ativo do Quiz -->
+        <div id="quiz-stage" class="quiz-card">
+          <div class="quiz-topbar">
+            <div class="quiz-step-info">
+              <span id="quiz-counter" class="quiz-counter">Pergunta 1 de 7</span>
+              <span id="quiz-category" class="quiz-category-tag">Phishing e Órgãos Públicos</span>
+            </div>
+
+            <div class="quiz-status-group">
+              <div class="quiz-timer-pill" id="quiz-timer-pill" aria-live="off">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <polyline points="12 7 12 12 15.5 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span>Tempo: <strong id="quiz-timer-text">00:30</strong></span>
+              </div>
+              <div class="quiz-score-pill">
+                Acertos: <strong id="quiz-live-score">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra visual do cronômetro da questão -->
+          <div class="timer-track" aria-hidden="true">
+            <div class="timer-fill" id="quiz-timer-bar"></div>
+          </div>
+
+          <div class="quiz-question-box">
+            <h3 id="quiz-question-text">Carregando pergunta...</h3>
+            <div id="quiz-scenario" class="quiz-scenario" hidden></div>
+          </div>
+
+          <div id="quiz-options" class="quiz-options" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+
+          <!-- Estado de validação (suspense curto antes de revelar o gabarito) -->
+          <div id="quiz-validating" class="quiz-validating" hidden aria-live="polite">
+            <div class="spinner spinner-sm" aria-hidden="true"></div>
+            <span>Validando sua resposta...</span>
+          </div>
+
+          <!-- Feedback comentado após confirmação ou fim do tempo -->
+          <div id="quiz-feedback" class="quiz-feedback" hidden aria-live="polite"></div>
+
+          <div class="quiz-footer">
+            <span class="quiz-hint" id="quiz-hint">Selecione uma alternativa (A–E) e clique em Confirmar Resposta.</span>
+            <div class="quiz-footer-actions">
+              <button type="button" class="btn btn-accent" id="quiz-confirm-btn" disabled>
+                <span>Confirmar Resposta</span>
+              </button>
+              <button type="button" class="btn btn-scan" id="quiz-next-btn" hidden>
+                <span>Próxima Pergunta</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><polyline points="12 5 19 12 12 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tela de Resultado Final do Quiz -->
+        <div id="quiz-summary" class="quiz-summary-card" hidden aria-live="polite"></div>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 3: GOLPES E PHISHING
+      ========================================================= -->
+      <section id="golpes" class="view" hidden>
+        <div class="section-header-block">
+          <span class="section-kicker">PREVENÇÃO E CONTENÇÃO</span>
+          <h2>Golpes e Phishing</h2>
+          <p>Phishing é a tentativa de induzir o usuário a revelar senhas, códigos de autenticação, dados bancários ou instalar arquivos maliciosos por meio de páginas e mensagens que imitam instituições legítimas.</p>
+        </div>
+
+        <h3>Sinais clássicos de engenharia social</h3>
+        <ul class="list-plain">
+          <li><strong>Urgência artificial:</strong> ameaças como "sua conta será bloqueada em 2 horas" ou "último aviso antes de multa".</li>
+          <li><strong>Autoridade falsa:</strong> uso indevido de logotipos de bancos, Receita Federal, Correios, INSS ou diretoria da empresa.</li>
+          <li><strong>Domínios parecidos (Typosquatting):</strong> endereços que trocam letras ou adicionam palavras extras (ex.: <code>gov-br-servicos.com</code> em vez de <code>gov.br</code>).</li>
+          <li><strong>Solicitação de dados sensíveis:</strong> instituições legítimas nunca pedem senha, código SMS ou transferência de teste por mensagem.</li>
+        </ul>
+
+        <h3>Plano de ação imediato: se você já clicou ou informou dados</h3>
+        <p class="muted-note">Marque cada etapa conforme for concluindo os procedimentos de contenção:</p>
+        <ul class="checklist" id="incident-checklist">
+          <li>
+            <label><input type="checkbox"> <span><strong>Desconecte e troque suas senhas:</strong> altere imediatamente a senha da conta afetada usando outro dispositivo seguro.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox"> <span><strong>Ative a verificação em duas etapas (2FA):</strong> priorize aplicativos autenticadores em vez de apenas SMS.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox"> <span><strong>Acione seu banco pelo canal oficial:</strong> ligue no número impresso no verso do cartão ou use o app oficial para bloquear chaves Pix e cartões.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox"> <span><strong>Encerre sessões ativas:</strong> verifique o histórico de dispositivos conectados no e-mail, WhatsApp e redes sociais.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox"> <span><strong>Preserve evidências e denuncie:</strong> salve prints, URLs e comprovantes antes de registrar o Boletim de Ocorrência.</span></label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 4: SENHAS E 2FA
+      ========================================================= -->
+      <section id="senhas" class="view" hidden>
+        <div class="section-header-block">
+          <span class="section-kicker">CONTROLE DE ACESSO</span>
+          <h2>Senhas Seguras e Autenticação (2FA)</h2>
+          <p>Reutilizar a mesma senha em vários serviços é a principal causa de invasão em cascata: quando um site sofre vazamento, criminosos testam aquelas credenciais automaticamente em e-mails e bancos.</p>
+        </div>
+
+        <!-- Testador Interativo de Senhas (100% local) -->
+        <div class="tool-card">
+          <h3>Simulador Local de Força de Senha</h3>
+          <p class="muted-note">Teste a resistência de uma senha. O cálculo é feito exclusivamente no seu navegador — nenhuma senha é enviada ou armazenada.</p>
+          <div class="pwd-row">
+            <input type="password" id="pwd-input" placeholder="Digite uma senha para testar..." autocomplete="new-password">
+            <button type="button" class="btn btn-secondary" id="pwd-toggle">Mostrar</button>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="pwd-meter"></div>
+          </div>
+          <div class="pwd-feedback" id="pwd-feedback" aria-live="polite">
+            Aguardando digitação para análise de complexidade...
+          </div>
+        </div>
+
+        <h3>Boas práticas recomendadas</h3>
+        <ul class="list-plain">
+          <li><strong>Frases-senha longas:</strong> combine 4 ou mais palavras aleatórias com símbolos e números (mínimo de 14 caracteres).</li>
+          <li><strong>Uma senha por serviço:</strong> nunca use a senha do e-mail corporativo ou pessoal em cadastros comuns.</li>
+          <li><strong>Cofre de senhas:</strong> utilize gerenciadores confiáveis (como Bitwarden, KeePass ou o cofre nativo do sistema) para memorizar senhas únicas.</li>
+        </ul>
+
+        <div class="notice">
+          <h3>Por que ativar a Verificação em Duas Etapas (2FA)?</h3>
+          <p>Mesmo que um golpista descubra sua senha, ele não conseguirá acessar a conta sem o segundo fator (código temporário gerado em aplicativo autenticador ou chave física de segurança).</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 5: PROTEÇÃO DE DADOS
+      ========================================================= -->
+      <section id="dados" class="view" hidden>
+        <div class="section-header-block">
+          <span class="section-kicker">PRIVACIDADE E CIDADANIA DIGITAL</span>
+          <h2>Proteção de Dados Pessoais (LGPD)</h2>
+          <p>A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) assegura ao cidadão o direito de saber como seus dados pessoais são coletados, armazenados e compartilhados, além de permitir solicitar correção ou exclusão.</p>
+        </div>
+
+        <h3>Higiene digital no dia a dia</h3>
+        <ul class="list-plain">
+          <li><strong>Exposição em redes sociais:</strong> evite publicar fotos de crachás, cartões de embarque, documentos ou rotina em tempo real.</li>
+          <li><strong>Permissões de aplicativos:</strong> revise periodicamente quais apps têm acesso à câmera, microfone, localização e lista de contatos.</li>
+          <li><strong>Redes Wi-Fi públicas:</strong> evite acessar aplicativos bancários ou digitar senhas corporativas em redes abertas sem VPN.</li>
+          <li><strong>Descarte seguro:</strong> remova dados pessoais de documentos físicos e formate aparelhos antes de vendê-los ou doá-los.</li>
+        </ul>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 6: CANAIS DE DENÚNCIA
+      ========================================================= -->
+      <section id="denuncie" class="view" hidden>
+        <div class="section-header-block">
+          <span class="section-kicker">ATENDIMENTO E REGISTRO</span>
+          <h2>Como e Onde Denunciar</h2>
+          <p>Antes de registrar sua denúncia, reúna todas as evidências disponíveis: capturas de tela (prints), endereço completo do site suspeito, número de telefone ou perfil utilizado e comprovantes de transferência.</p>
+        </div>
+
+        <h3>Canais oficiais de atendimento</h3>
+        <ul class="list-plain">
+          <li>
+            <strong>Polícia Civil / Delegacia Virtual:</strong> registre o Boletim de Ocorrência (B.O.) online no portal da Secretaria de Segurança Pública do seu estado ou procure a Delegacia de Crimes Cibernéticos.
+          </li>
+          <li>
+            <strong>Mecanismo Especial de Devolução (MED — Pix):</strong> em caso de golpe via Pix, contate imediatamente o seu banco pelo aplicativo oficial para solicitar o bloqueio cautelar dos valores na conta recebedora.
+          </li>
+          <li>
+            <strong>SaferNet Brasil:</strong> central nacional para denúncias anônimas de crimes e violações contra os direitos humanos na internet — acesse <code>new.safernet.org.br/denuncie</code>.
+          </li>
+          <li>
+            <strong>Banco Central (Registrato):</strong> consulte gratuitamente em <code>bcb.gov.br/cidadaniafinanceira/registrato</code> se abriram contas ou chaves Pix indevidas no seu CPF.
+          </li>
+          <li>
+            <strong>Consumidor.gov.br:</strong> plataforma oficial para registrar reclamações formais contra empresas envolvidas em falhas de segurança.
+          </li>
+        </ul>
+
+        <div class="notice urgent">
+          <h3>Emergência ou risco imediato</h3>
+          <p>Se o crime estiver em andamento ou envolver ameaça física e extorsão imediata, ligue <strong>190</strong> (Polícia Militar) ou <strong>197</strong> (Polícia Civil).</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Portal de Segurança Digital</strong>
+        <p>Plataforma educativa e preventiva para orientação contra fraudes digitais e phishing. Este portal realiza análise heurística local e não substitui os canais oficiais de órgãos públicos ou instituições financeiras.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Verificador, senhas e simulado individual são processados localmente. Na arena multiplayer, apelidos, respostas e pontuações são enviados ao servidor do SECURE.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* =========================================================
+         1. ROTEAMENTO ENTRE SEÇÕES E ACESSIBILIDADE
+      ========================================================= */
+      const views = document.querySelectorAll('.view');
+      const navLinks = document.querySelectorAll('.nav-link');
+      let onRouteChangeCallback = null;
+
+      function route() {
+        const hash = (location.hash || '#inicio').slice(1);
+        const targetId = document.getElementById(hash) ? hash : 'inicio';
+        views.forEach(v => { v.hidden = v.id !== targetId; });
+        navLinks.forEach(a => {
+          const isCurrent = a.getAttribute('href') === '#' + targetId;
+          a.classList.toggle('active', isCurrent);
+          if (isCurrent) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        if (typeof onRouteChangeCallback === 'function') {
+          onRouteChangeCallback(targetId);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      window.addEventListener('hashchange', route);
+
+      // Controle de tamanho de fonte
+      let fontScale = 1;
+      function applyFont() {
+        document.documentElement.style.fontSize = (16 * fontScale) + 'px';
+      }
+      document.getElementById('font-inc').addEventListener('click', () => {
+        fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
+        applyFont();
+      });
+      document.getElementById('font-dec').addEventListener('click', () => {
+        fontScale = Math.max(0.88, +(fontScale - 0.08).toFixed(2));
+        applyFont();
+      });
+
+      // Alto contraste
+      const contrastBtn = document.getElementById('contrast-toggle');
+      contrastBtn.addEventListener('click', () => {
+        const active = document.documentElement.classList.toggle('contrast');
+        contrastBtn.setAttribute('aria-pressed', String(active));
+      });
+
+      // Tema Claro / Escuro
+      const themeBtn = document.getElementById('theme-toggle');
+      const savedTheme = localStorage.getItem('psd-theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeBtn.textContent = savedTheme === 'dark' ? 'Tema claro' : 'Tema escuro';
+      }
+      themeBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('psd-theme', next);
+        themeBtn.textContent = next === 'dark' ? 'Tema claro' : 'Tema escuro';
+      });
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      /* =========================================================
+         2. MOTOR HEURÍSTICO DE ANÁLISE DE LINKS E MENSAGENS
+      ========================================================= */
+      const form = document.getElementById('scanner-form');
+      const input = document.getElementById('url-input');
+      const clearBtn = document.getElementById('clear-scan');
+      const progressBox = document.getElementById('scan-progress');
+      const progressTitle = document.getElementById('progress-title');
+      const progressStep = document.getElementById('progress-step');
+      const resultPanel = document.getElementById('scan-result');
+      const historyBox = document.getElementById('history-box');
+      const historyList = document.getElementById('history-list');
+      const sessionHistory = [];
+
+      const trustedDomains = [
+        'gov.br', 'bcb.gov.br', 'receita.fazenda.gov.br', 'caixa.gov.br',
+        'bb.com.br', 'itau.com.br', 'bradesco.com.br', 'santander.com.br',
+        'nubank.com.br', 'inter.co', 'mercadolivre.com.br', 'mercadopago.com.br',
+        'correios.com.br', 'serasa.com.br', 'spc.org.br', 'cert.br',
+        'nic.br', 'safernet.org.br', 'consumidor.gov.br', 'google.com',
+        'microsoft.com', 'apple.com', 'github.com', 'whatsapp.com'
+      ];
+
+      const shorteners = [
+        'bit.ly', 'tinyurl.com', 't.co', 'cutt.ly', 'is.gd', 'rb.gy',
+        'shorturl.at', 'goo.gl', 'ow.ly', 'buff.ly', 'tiny.cc', 'encurtador.com.br'
+      ];
+
+      const riskyTLDs = [
+        'xyz', 'top', 'click', 'tk', 'ml', 'ga', 'cf', 'gq', 'icu',
+        'buzz', 'loan', 'online', 'site', 'website', 'space', 'vip', 'win', 'bid', 'club'
+      ];
+
+      const brandKeywords = [
+        { key: 'gov', official: 'gov.br', label: 'Governo Federal (gov.br)' },
+        { key: 'receita', official: 'receita.fazenda.gov.br', label: 'Receita Federal' },
+        { key: 'caixa', official: 'caixa.gov.br', label: 'Caixa Econômica Federal' },
+        { key: 'nubank', official: 'nubank.com.br', label: 'Nubank' },
+        { key: 'itau', official: 'itau.com.br', label: 'Itaú' },
+        { key: 'bradesco', official: 'bradesco.com.br', label: 'Bradesco' },
+        { key: 'santander', official: 'santander.com.br', label: 'Santander' },
+        { key: 'bb', official: 'bb.com.br', label: 'Banco do Brasil' },
+        { key: 'correios', official: 'correios.com.br', label: 'Correios' },
+        { key: 'serasa', official: 'serasa.com.br', label: 'Serasa' },
+        { key: 'detran', official: 'gov.br', label: 'Detran' },
+        { key: 'inss', official: 'gov.br', label: 'INSS' },
+        { key: 'mercadolivre', official: 'mercadolivre.com.br', label: 'Mercado Livre' },
+        { key: 'mercadopago', official: 'mercadopago.com.br', label: 'Mercado Pago' }
+      ];
+
+      const socialTriggers = [
+        'urgente', 'bloqueio', 'bloqueado', 'pendencia', 'regularize',
+        'atualize', 'atualizacao', 'recadastro', 'resgate', 'indenizacao',
+        'beneficio', 'taxa', 'alfandega', 'pix', 'premio', 'sorteio',
+        'fatura', 'vencida', 'cpf', 'senha', 'token', 'dispositivo', 'suspend'
+      ];
+
+      const dangerousExtensions = ['.apk', '.exe', '.scr', '.bat', '.vbs', '.msi', '.iso', '.cmd'];
+
+      function extractTarget(rawInput) {
+        const trimmed = rawInput.trim();
+        const urlRegex = /(https?:\/\/[^\s"'<>]+|(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(?:\/[^\s"'<>]*)?)/i;
+        const match = trimmed.match(urlRegex);
+        return {
+          fullText: trimmed,
+          extractedUrl: match ? match[0] : null,
+          hasSurroundingText: match ? trimmed.length > match[0].length + 4 : true
+        };
+      }
+
+      function isOfficialDomain(hostname, officialSuffix) {
+        return hostname === officialSuffix || hostname.endsWith('.' + officialSuffix);
+      }
+
+      function analyzeInput(raw) {
+        const { fullText, extractedUrl, hasSurroundingText } = extractTarget(raw);
+        let score = 0;
+        const findings = [];
+        let parsedUrl = null;
+        let hostname = '';
+        let protocol = '';
+        let tld = '';
+        let verifiedOfficial = false;
+
+        if (extractedUrl) {
+          const normalized = /^https?:\/\//i.test(extractedUrl) ? extractedUrl : 'http://' + extractedUrl;
+          const explicitlyInsecure = /^http:\/\//i.test(extractedUrl);
+          const explicitlySecure = /^https:\/\//i.test(extractedUrl);
+
+          try {
+            parsedUrl = new URL(normalized);
+            hostname = parsedUrl.hostname.toLowerCase();
+            protocol = explicitlySecure ? 'HTTPS (Criptografado)' : (explicitlyInsecure ? 'HTTP (Sem criptografia)' : 'Não informado na colagem');
+            const parts = hostname.split('.');
+            tld = parts.length > 1 ? parts[parts.length - 1] : '';
+
+            verifiedOfficial = trustedDomains.some(d => isOfficialDomain(hostname, d));
+
+            if (verifiedOfficial) {
+              findings.push({
+                type: 'good',
+                title: 'Domínio institucional ou oficial reconhecido',
+                desc: `O domínio "${hostname}" pertence à lista de domínios oficiais verificados.`
+              });
+            }
+
+            if (explicitlyInsecure) {
+              score += 22;
+              findings.push({
+                type: 'warn',
+                title: 'Conexão sem criptografia (HTTP)',
+                desc: 'O link utiliza HTTP em vez de HTTPS. Sites legítimos que pedem dados sempre usam HTTPS.'
+              });
+            } else if (explicitlySecure) {
+              findings.push({
+                type: 'good',
+                title: 'Protocolo HTTPS presente',
+                desc: 'A conexão utiliza criptografia de transporte (atenção: golpes também podem usar cadeado HTTPS).'
+              });
+            }
+
+            if (/^(\d{1,3}\.){3}\d{1,3}$/.test(hostname)) {
+              score += 45;
+              findings.push({
+                type: 'danger',
+                title: 'Uso de endereço IP numérico direto',
+                desc: 'Sites oficiais não utilizam endereços IP brutos para atendimento ao público.'
+              });
+            }
+
+            if (extractedUrl.includes('@')) {
+              score += 45;
+              findings.push({
+                type: 'danger',
+                title: 'Caractere "@" detectado na URL',
+                desc: 'Técnica usada para mascarar o destino real: o navegador ignora tudo antes do "@".'
+              });
+            }
+
+            if (hostname.includes('xn--')) {
+              score += 40;
+              findings.push({
+                type: 'danger',
+                title: 'Domínio internacionalizado (Punycode / Homógrafo)',
+                desc: 'Pode estar usando caracteres parecidos de outros alfabetos para imitar um site verdadeiro.'
+              });
+            }
+
+            if (shorteners.some(s => isOfficialDomain(hostname, s))) {
+              score += 30;
+              findings.push({
+                type: 'warn',
+                title: 'Encurtador de link detectado',
+                desc: `O serviço "${hostname}" oculta o endereço final. Evite abrir links encurtados recebidos de desconhecidos.`
+              });
+            }
+
+            if (riskyTLDs.includes(tld) && !verifiedOfficial) {
+              score += 25;
+              findings.push({
+                type: 'warn',
+                title: `Extensão de domínio de uso frequente em golpes (.${tld})`,
+                desc: 'Extensões promocionais de baixo custo são amplamente usadas em páginas descartáveis de phishing.'
+              });
+            }
+
+            if (parts.length >= 4 && !verifiedOfficial) {
+              score += 20;
+              findings.push({
+                type: 'warn',
+                title: 'Excesso de subdomínios na estrutura',
+                desc: `O endereço possui ${parts.length} níveis ("${hostname}"), padrão comum para esconder o domínio principal.`
+              });
+            }
+
+            if (!verifiedOfficial) {
+              brandKeywords.forEach(brand => {
+                const regex = brand.key === 'bb'
+                  ? /(^|[-_.])bb([-_.]|$)/i
+                  : new RegExp(brand.key, 'i');
+                if (regex.test(hostname)) {
+                  score += 45;
+                  findings.push({
+                    type: 'danger',
+                    title: `Possível imitação de ${brand.label}`,
+                    desc: `O link cita "${brand.key}", mas NÃO pertence ao domínio oficial (${brand.official}).`
+                  });
+                }
+              });
+            }
+
+            const lowerPath = parsedUrl.pathname.toLowerCase();
+            if (dangerousExtensions.some(ext => lowerPath.endsWith(ext))) {
+              score += 50;
+              findings.push({
+                type: 'danger',
+                title: 'Link aponta para arquivo instalável/executável',
+                desc: 'Arquivos .apk ou .exe baixados fora de lojas oficiais podem instalar vírus e trojans bancários.'
+              });
+            }
+
+            const urlLower = extractedUrl.toLowerCase();
+            const matchedUrlWords = socialTriggers.filter(w => urlLower.includes(w));
+            if (matchedUrlWords.length > 0 && !verifiedOfficial) {
+              score += Math.min(25, matchedUrlWords.length * 10);
+              findings.push({
+                type: 'warn',
+                title: 'Termos típicos de fraude no endereço',
+                desc: `Palavras encontradas na URL: ${matchedUrlWords.map(w => `"${w}"`).join(', ')}.`
+              });
+            }
+
+          } catch (e) {
+            score += 25;
+            findings.push({
+              type: 'warn',
+              title: 'Formato de link malformado',
+              desc: 'Não foi possível validar a estrutura padrão da URL informada.'
+            });
+          }
+        } else {
+          findings.push({
+            type: 'warn',
+            title: 'Nenhum link clicável identificado no texto',
+            desc: 'Analisamos apenas o conteúdo textual da mensagem em busca de gatilhos de golpe.'
+          });
+        }
+
+        const textLower = fullText.toLowerCase();
+        const matchedTextTriggers = socialTriggers.filter(w => textLower.includes(w));
+        if (matchedTextTriggers.length >= 2 && !verifiedOfficial) {
+          score += Math.min(30, matchedTextTriggers.length * 8);
+          findings.push({
+            type: 'danger',
+            title: 'Forte apelo de urgência ou engenharia social na mensagem',
+            desc: `Gatilhos identificados no texto: ${matchedTextTriggers.slice(0, 5).map(w => `"${w}"`).join(', ')}.`
+          });
+        } else if (matchedTextTriggers.length === 1 && hasSurroundingText && !verifiedOfficial) {
+          score += 12;
+          findings.push({
+            type: 'warn',
+            title: 'Gatilho de atenção identificado na mensagem',
+            desc: `O texto contém o termo "${matchedTextTriggers[0]}", frequentemente usado para pressionar a vítima.`
+          });
+        }
+
+        score = Math.max(0, Math.min(100, score));
+        if (verifiedOfficial && score < 15) score = 5;
+
+        let level = 'safe';
+        let verdictTitle = 'Baixo Risco — Domínio Oficial Reconhecido';
+        let verdictSummary = 'O endereço corresponde a um domínio institucional legítimo. Ainda assim, confirme se o assunto da mensagem faz sentido antes de inserir dados pessoais.';
+
+        if (!verifiedOfficial && score < 25) {
+          level = 'neutral';
+          verdictTitle = 'Nenhum Indício Óbvio Detectado — Mantenha Cautela';
+          verdictSummary = 'O link não apresentou padrões conhecidos de falsificação, mas não consta na lista de órgãos públicos/bancos verificados. Confirme a origem antes de prosseguir.';
+        } else if (score >= 25 && score < 55) {
+          level = 'warn';
+          verdictTitle = 'Atenção: Link ou Mensagem Suspeita';
+          verdictSummary = 'Foram identificados sinais de alerta (como encurtador, ausência de HTTPS ou gatilhos de urgência). Não informe senhas, códigos SMS ou dados financeiros.';
+        } else if (score >= 55) {
+          level = 'danger';
+          verdictTitle = 'Alto Risco: Forte Indício de Phishing ou Golpe';
+          verdictSummary = 'Este endereço ou mensagem apresenta características típicas de fraude digital. Não clique, não baixe arquivos e não realize pagamentos.';
+        }
+
+        return {
+          raw,
+          extractedUrl: extractedUrl || 'Texto sem URL',
+          hostname: hostname || 'N/A',
+          protocol: protocol || 'N/A',
+          score,
+          level,
+          verdictTitle,
+          verdictSummary,
+          findings
+        };
+      }
+
+      function renderResult(res) {
+        const badgeIcons = { good: '✔', warn: '▲', danger: '✖' };
+
+        const findingsHtml = res.findings.map(f => `
+          <li class="finding-item finding-${f.type}">
+            <span class="finding-icon" aria-hidden="true">${badgeIcons[f.type]}</span>
+            <div>
+              <strong>${escapeHtml(f.title)}</strong>
+              <p>${escapeHtml(f.desc)}</p>
+            </div>
+          </li>
+        `).join('');
+
+        resultPanel.className = `result-panel level-${res.level}`;
+        resultPanel.innerHTML = `
+          <div class="result-header">
+            <div>
+              <span class="result-kicker">RELATÓRIO DE INSPEÇÃO PREVENTIVA</span>
+              <h3>${escapeHtml(res.verdictTitle)}</h3>
+            </div>
+            <div class="score-badge">
+              <span>Índice de Risco</span>
+              <strong>${res.score}/100</strong>
+            </div>
+          </div>
+
+          <p class="result-summary">${escapeHtml(res.verdictSummary)}</p>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span>Alvo Analisado</span>
+              <code>${escapeHtml(res.extractedUrl)}</code>
+            </div>
+            <div class="meta-item">
+              <span>Domínio Principal</span>
+              <code>${escapeHtml(res.hostname)}</code>
+            </div>
+            <div class="meta-item">
+              <span>Protocolo</span>
+              <code>${escapeHtml(res.protocol)}</code>
+            </div>
+          </div>
+
+          <h4>Critérios avaliados:</h4>
+          <ul class="findings-list">${findingsHtml}</ul>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-secondary" id="copy-alert-btn">Copiar alerta para o grupo do trabalho</button>
+            <a class="btn btn-outline-dark" href="#denuncie">Ver canais de denúncia</a>
+          </div>
+        `;
+
+        resultPanel.hidden = false;
+
+        const copyBtn = document.getElementById('copy-alert-btn');
+        copyBtn.addEventListener('click', () => {
+          const shareText =
+            `🛡️ *Verificação de Segurança Digital*\n` +
+            `• *Resultado:* ${res.verdictTitle} (Risco: ${res.score}/100)\n` +
+            `• *Alvo:* ${res.extractedUrl}\n` +
+            `• *Orientação:* ${res.verdictSummary}`;
+          navigator.clipboard.writeText(shareText).then(() => {
+            copyBtn.textContent = 'Alerta copiado! Cole no grupo';
+            setTimeout(() => { copyBtn.textContent = 'Copiar alerta para o grupo do trabalho'; }, 2600);
+          });
+        });
+
+        sessionHistory.unshift(res);
+        if (sessionHistory.length > 5) sessionHistory.pop();
+        renderHistory();
+      }
+
+      function renderHistory() {
+        if (sessionHistory.length === 0) {
+          historyBox.hidden = true;
+          return;
+        }
+        historyBox.hidden = false;
+        historyList.innerHTML = sessionHistory.map(item => `
+          <li class="history-item">
+            <span class="dot-level dot-${item.level}" aria-hidden="true"></span>
+            <code class="history-url">${escapeHtml(item.extractedUrl)}</code>
+            <span class="history-score">Risco: ${item.score}/100</span>
+          </li>
+        `).join('');
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) {
+          input.focus();
+          return;
+        }
+
+        resultPanel.hidden = true;
+        progressBox.hidden = false;
+        progressTitle.textContent = 'Etapa 1/2: Validando estrutura de domínio e protocolo...';
+        progressStep.textContent = 'Verificando HTTPS, subdomínios, encurtadores e extensões.';
+
+        setTimeout(() => {
+          progressTitle.textContent = 'Etapa 2/2: Cruzando marcas institucionais e engenharia social...';
+          progressStep.textContent = 'Procurando tentativas de imitação de órgãos públicos e bancos.';
+        }, 280);
+
+        setTimeout(() => {
+          progressBox.hidden = true;
+          const analysis = analyzeInput(val);
+          renderResult(analysis);
+        }, 620);
+      });
+
+      input.addEventListener('input', () => {
+        clearBtn.hidden = input.value.trim().length === 0;
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        clearBtn.hidden = true;
+        resultPanel.hidden = true;
+        input.focus();
+      });
+
+      document.getElementById('clear-history').addEventListener('click', () => {
+        sessionHistory.length = 0;
+        renderHistory();
+      });
+
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          input.value = btn.getAttribute('data-sample');
+          clearBtn.hidden = false;
+          form.dispatchEvent(new Event('submit'));
+        });
+      });
+
+      /* =========================================================
+         3. QUIZ INTERATIVO COM TIMER (OPÇÕES A, B, C, D, E)
+      ========================================================= */
+      const quizQuestions = [
+        {
+          category: 'Phishing e Órgãos Públicos',
+          question: 'Você recebe um SMS dizendo: "RECEITA FEDERAL: Seu CPF apresenta irregularidade grave e será bloqueado hoje. Regularize agora em receita-regulariza-cpf.xyz". Qual é a atitude mais segura?',
+          scenario: 'Mensagem recebida de número desconhecido com link externo terminado em .xyz e prazo imediato.',
+          options: [
+            'Clicar no link apenas para conferir se o número do seu CPF realmente aparece na página.',
+            'Responder o SMS perguntando qual é o valor da multa para resolver rapidamente.',
+            'Não clicar no link, apagar a mensagem e consultar sua situação diretamente no portal oficial gov.br ou aplicativo da Receita Federal.',
+            'Encaminhar o link no grupo da família ou do trabalho para que outras pessoas testem se abre.',
+            'Copiar o link e abrir na aba anônima do navegador, pois o modo anônimo impede qualquer golpe.'
+          ],
+          correct: 2,
+          explanation: 'Órgãos públicos federais utilizam exclusivamente domínios terminados em ".gov.br" e não enviam links de cobrança ou ameaça de bloqueio imediato por SMS. A aba anônima apenas não salva histórico local, mas não protege contra sites falsos.'
+        },
+        {
+          category: 'Engenharia Social no Trabalho',
+          question: 'Durante o expediente, chega um e-mail aparentemente do "Suporte de TI" pedindo que você clique em um link e digite seu login e senha corporativos em até 30 minutos para não perder acesso ao e-mail. O que você deve fazer?',
+          scenario: 'Remetente: suporte-ti@empresa-atualizacao.com • Assunto: [URGENTE] Expiração de Credencial',
+          options: [
+            'Preencher o formulário imediatamente para não prejudicar suas tarefas do dia.',
+            'Verificar o domínio real do remetente e confirmar a solicitação por um canal interno oficial (como o chamado de TI ou telefone interno) antes de qualquer ação.',
+            'Responder o e-mail enviando apenas sua senha antiga para provar sua identidade.',
+            'Baixar o anexo de instruções contido no e-mail para ler com calma.',
+            'Compartilhar sua senha com um colega de equipe para que ele faça a atualização por você.'
+          ],
+          correct: 1,
+          explanation: 'Golpes de "Business Email Compromise" (BEC) usam senso de urgência e falsa autoridade do setor de TI ou da diretoria para roubar credenciais corporativas. Sempre valide pedidos incomuns por outro canal oficial.'
+        },
+        {
+          category: 'Segurança com Pix e QR Code',
+          question: 'Ao pagar um estacionamento ou pedido via QR Code impresso em uma placa no balcão, qual verificação evita o golpe do QR Code adulterado?',
+          scenario: 'Você aponta a câmera do aplicativo do banco para o código colado no caixa.',
+          options: [
+            'Concluir a transferência o mais rápido possível para não segurar a fila.',
+            'Verificar se o QR Code tem desenho colorido, pois códigos falsos são sempre preto e branco.',
+            'Conferir atentamente o nome completo do destinatário, CNPJ/CPF e instituição financeira na tela de confirmação do banco antes de digitar a senha.',
+            'Pagar apenas se o valor já vier preenchido automaticamente, pois isso garante autenticidade.',
+            'Tirar uma foto do QR Code e pagar mais tarde em casa.'
+          ],
+          correct: 2,
+          explanation: 'Criminosos costumam colar adesivos com QR Codes falsos por cima das placas originais. A tela de confirmação do banco sempre exibe o nome e o CNPJ/CPF reais de quem vai receber o dinheiro antes da aprovação final.'
+        },
+        {
+          category: 'Criação e Gestão de Senhas',
+          question: 'Qual das práticas abaixo oferece a melhor proteção para suas contas pessoais e profissionais contra vazamentos de dados?',
+          scenario: 'Você precisa definir senhas para seu e-mail principal, banco e sistemas de trabalho.',
+          options: [
+            'Usar uma senha curta e fácil de lembrar, como "Brasil@2026", em todos os sites para não esquecer.',
+            'Anotar todas as senhas em um bloco de notas sem proteção na área de trabalho do computador.',
+            'Utilizar frases-senha longas e exclusivas para cada serviço, armazenadas em um gerenciador de senhas confiável.',
+            'Trocar apenas o último número da mesma senha a cada mês (ex.: Senha1, Senha2, Senha3).',
+            'Usar sua data de nascimento combinada com o nome da empresa onde trabalha.'
+          ],
+          correct: 2,
+          explanation: 'Quando um site comum sofre vazamento, invasores usam robôs para testar a mesma senha no seu e-mail e banco. Ter senhas longas (14+ caracteres) e únicas por serviço elimina o efeito dominó.'
+        },
+        {
+          category: 'Verificação em Duas Etapas (2FA)',
+          question: 'Um contato conhecido manda mensagem no WhatsApp dizendo que enviou um código de 6 dígitos por SMS para o seu celular por engano e pede que você repasse o número. O que está acontecendo?',
+          scenario: 'Mensagem recebida: "Oi! Cadastrei meu número errado e foi um código pro seu SMS, me manda aqui por favor?"',
+          options: [
+            'É um erro comum de digitação e você deve ajudar enviando o código rapidamente.',
+            'É uma tentativa de sequestro da sua conta do WhatsApp (ou outro serviço) usando o código de verificação enviado para o seu número.',
+            'O código SMS serve apenas para confirmar que seu chip está ativo na operadora.',
+            'Você deve ligar para o número que enviou o SMS e ditar o código em voz alta.',
+            'Basta apagar o SMS depois de enviar o código para o contato.'
+          ],
+          correct: 1,
+          explanation: 'Nunca compartilhe códigos de 6 dígitos recebidos por SMS ou aplicativo. Golpistas invadem a conta de um conhecido e usam o perfil dele para pedir seu código de ativação e clonar seu WhatsApp. Ative também a "Confirmação em duas etapas" (PIN de 6 dígitos) nas configurações do app.'
+        },
+        {
+          category: 'Falso Suporte Bancário',
+          question: 'Você recebe uma ligação telefônica da suposta "Central de Segurança do Banco" informando uma compra suspeita de R$ 4.800 e pedindo que você instale um aplicativo de suporte remoto ou faça um "Pix de cancelamento". Como agir?',
+          scenario: 'O atendente sabe seu nome completo e os primeiros dígitos do seu CPF.',
+          options: [
+            'Seguir as instruções do atendente, já que ele confirmou seu nome e CPF.',
+            'Instalar o aplicativo indicado para que o técnico bloqueie a compra na hora.',
+            'Desligar imediatamente a ligação, aguardar alguns minutos ou usar outro telefone e entrar em contato apenas pelo número oficial impresso no verso do seu cartão.',
+            'Fazer o Pix de teste para estornar a compra antes que ela seja faturada.',
+            'Informar apenas a senha do aplicativo, mantendo a senha do cartão em segredo.'
+          ],
+          correct: 2,
+          explanation: 'Dados básicos como nome e CPF vazaram em bases antigas e são usados pelos golpistas para ganhar credibilidade. Bancos NUNCA pedem instalação de apps de acesso remoto nem transferências Pix para cancelar compras.'
+        },
+        {
+          category: 'Redes Wi-Fi e Dispositivos',
+          question: 'Você está em um aeroporto, hotel ou cafeteria e precisa acessar o internet banking ou um sistema confidencial da empresa. Qual é a opção mais segura?',
+          scenario: 'Há uma rede chamada "WiFi_Gratis_Visitantes" aberta e sem senha.',
+          options: [
+            'Conectar na rede Wi-Fi aberta, pois redes de locais públicos são monitoradas contra ataques.',
+            'Desativar o Wi-Fi e utilizar a conexão de dados móveis (4G/5G) do próprio celular ou uma VPN corporativa confiável.',
+            'Usar a rede Wi-Fi aberta normalmente, desde que o navegador esteja em tela cheia.',
+            'Pedir a senha do Wi-Fi para qualquer pessoa próxima e acessar o banco sem restrições.',
+            'Deixar o Bluetooth e o compartilhamento de arquivos ligados enquanto navega.'
+          ],
+          correct: 1,
+          explanation: 'Redes Wi-Fi públicas e abertas permitem que atacantes na mesma rede interceptem tráfego ou criem pontos de acesso falsos ("Evil Twin"). Para transações bancárias ou dados sensíveis, prefira seus dados móveis (4G/5G) ou uma VPN confiável.'
+        }
+      ];
+
+      const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+      const QUESTION_TIME_LIMIT = 30; // 30 segundos por questão
+      let currentQuestionIndex = 0;
+      let quizScore = 0;
+      let selectedOptionIndex = null;
+      let questionLocked = false;
+      let timeLeft = QUESTION_TIME_LIMIT;
+      let timerInterval = null;
+      let revealTimeout = null;
+      const userAnswers = [];
+
+      const quizStage = document.getElementById('quiz-stage');
+      const quizSummary = document.getElementById('quiz-summary');
+      const quizCounter = document.getElementById('quiz-counter');
+      const quizCategory = document.getElementById('quiz-category');
+      const quizLiveScore = document.getElementById('quiz-live-score');
+      const quizTimerPill = document.getElementById('quiz-timer-pill');
+      const quizTimerText = document.getElementById('quiz-timer-text');
+      const quizTimerBar = document.getElementById('quiz-timer-bar');
+      const quizQuestionText = document.getElementById('quiz-question-text');
+      const quizScenario = document.getElementById('quiz-scenario');
+      const quizOptionsContainer = document.getElementById('quiz-options');
+      const quizValidating = document.getElementById('quiz-validating');
+      const quizFeedback = document.getElementById('quiz-feedback');
+      const quizHint = document.getElementById('quiz-hint');
+      const quizConfirmBtn = document.getElementById('quiz-confirm-btn');
+      const quizNextBtn = document.getElementById('quiz-next-btn');
+
+      function stopQuestionTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerVisuals() {
+        const secs = Math.max(0, timeLeft);
+        quizTimerText.textContent = `00:${secs < 10 ? '0' + secs : secs}`;
+        const pct = (secs / QUESTION_TIME_LIMIT) * 100;
+        quizTimerBar.style.width = `${pct}%`;
+
+        if (secs <= 10) {
+          quizTimerPill.classList.add('is-urgent');
+          quizTimerBar.classList.add('is-urgent');
+        } else {
+          quizTimerPill.classList.remove('is-urgent');
+          quizTimerBar.classList.remove('is-urgent');
+        }
+      }
+
+      function startQuestionTimer() {
+        stopQuestionTimer();
+        timeLeft = QUESTION_TIME_LIMIT;
+        updateTimerVisuals();
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateTimerVisuals();
+
+          if (timeLeft <= 0) {
+            stopQuestionTimer();
+            if (!questionLocked) {
+              // Se o tempo acabou: confirma o que estava selecionado ou registra tempo esgotado
+              finalizeAnswer(selectedOptionIndex, true);
+            }
+          }
+        }, 1000);
+      }
+
+      function renderQuizQuestion() {
+        stopQuestionTimer();
+        if (revealTimeout) {
+          clearTimeout(revealTimeout);
+          revealTimeout = null;
+        }
+
+        const q = quizQuestions[currentQuestionIndex];
+        selectedOptionIndex = null;
+        questionLocked = false;
+
+        quizCounter.textContent = `Pergunta ${currentQuestionIndex + 1} de ${quizQuestions.length}`;
+        quizCategory.textContent = q.category;
+        quizLiveScore.textContent = quizScore;
+
+        quizQuestionText.textContent = q.question;
+        if (q.scenario) {
+          quizScenario.textContent = q.scenario;
+          quizScenario.hidden = false;
+        } else {
+          quizScenario.hidden = true;
+        }
+
+        quizValidating.hidden = true;
+        quizFeedback.hidden = true;
+        quizFeedback.innerHTML = '';
+        quizConfirmBtn.hidden = false;
+        quizConfirmBtn.disabled = true;
+        quizNextBtn.hidden = true;
+        quizHint.hidden = false;
+        quizHint.textContent = 'Selecione uma alternativa (A–E) e clique em Confirmar Resposta.';
+
+        quizOptionsContainer.innerHTML = q.options.map((optText, idx) => `
+          <button type="button" class="quiz-option-btn" data-index="${idx}" role="radio" aria-checked="false">
+            <span class="option-letter">${optionLetters[idx]}</span>
+            <span class="option-text">${escapeHtml(optText)}</span>
+            <span class="option-status-icon" aria-hidden="true"></span>
+          </button>
+        `).join('');
+
+        quizOptionsContainer.querySelectorAll('.quiz-option-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleOptionPick(Number(btn.getAttribute('data-index'))));
+        });
+
+        // Inicia o cronômetro somente se a aba #quiz estiver visível
+        const quizSection = document.getElementById('quiz');
+        if (quizSection && !quizSection.hidden) {
+          startQuestionTimer();
+        }
+      }
+
+      // Seleciona a opção SEM dar a resposta imediatamente (permite pensar/trocar enquanto o timer roda)
+      function handleOptionPick(index) {
+        if (questionLocked) return;
+        selectedOptionIndex = index;
+
+        const buttons = quizOptionsContainer.querySelectorAll('.quiz-option-btn');
+        buttons.forEach((btn, idx) => {
+          const isPicked = idx === index;
+          btn.classList.toggle('is-selected', isPicked);
+          btn.setAttribute('aria-checked', String(isPicked));
+          const statusSpan = btn.querySelector('.option-status-icon');
+          statusSpan.textContent = isPicked ? 'Selecionada' : '';
+        });
+
+        quizConfirmBtn.disabled = false;
+        quizHint.textContent = `Alternativa ${optionLetters[index]} selecionada. Clique em "Confirmar Resposta" para validar.`;
+      }
+
+      // Valida com um pequeno timer de processamento antes de revelar o gabarito
+      function finalizeAnswer(chosenIndex, timedOut) {
+        if (questionLocked) return;
+        questionLocked = true;
+        stopQuestionTimer();
+
+        const buttons = quizOptionsContainer.querySelectorAll('.quiz-option-btn');
+        buttons.forEach(btn => { btn.disabled = true; });
+
+        quizConfirmBtn.hidden = true;
+        quizHint.hidden = true;
+        quizValidating.hidden = false;
+
+        revealTimeout = setTimeout(() => {
+          quizValidating.hidden = true;
+          revealQuestionFeedback(chosenIndex, timedOut);
+        }, 1100);
+      }
+
+      function revealQuestionFeedback(chosenIndex, timedOut) {
+        const q = quizQuestions[currentQuestionIndex];
+        const hasSelection = chosenIndex !== null && chosenIndex !== undefined;
+        const isCorrect = hasSelection && chosenIndex === q.correct;
+
+        if (isCorrect) quizScore++;
+
+        userAnswers.push({
+          category: q.category,
+          question: q.question,
+          selectedIndex: hasSelection ? chosenIndex : null,
+          correctIndex: q.correct,
+          isCorrect,
+          timedOut
+        });
+
+        quizLiveScore.textContent = quizScore;
+
+        const buttons = quizOptionsContainer.querySelectorAll('.quiz-option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.classList.remove('is-selected');
+          const iconSpan = btn.querySelector('.option-status-icon');
+
+          if (hasSelection && idx === chosenIndex) {
+            if (isCorrect) {
+              btn.classList.add('is-correct');
+              iconSpan.textContent = '✔ Correta';
+            } else {
+              btn.classList.add('is-wrong');
+              iconSpan.textContent = '✖ Sua escolha';
+            }
+          } else if (idx === q.correct) {
+            btn.classList.add('is-correct-reveal');
+            iconSpan.textContent = '✔ Gabarito';
+          } else {
+            iconSpan.textContent = '';
+          }
+        });
+
+        let feedbackTitleText = '';
+        if (timedOut && !hasSelection) {
+          feedbackTitleText = `⏱ Tempo esgotado! A alternativa correta é a ${optionLetters[q.correct]}.`;
+        } else if (isCorrect) {
+          feedbackTitleText = `✔ Resposta confirmada! Alternativa ${optionLetters[q.correct]} está correta.`;
+        } else {
+          feedbackTitleText = `✖ Resposta incorreta. A alternativa correta é a ${optionLetters[q.correct]}.`;
+        }
+
+        quizFeedback.className = `quiz-feedback ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}`;
+        quizFeedback.innerHTML = `
+          <div class="feedback-title">${feedbackTitleText}</div>
+          <p>${escapeHtml(q.explanation)}</p>
+        `;
+        quizFeedback.hidden = false;
+
+        const isLast = currentQuestionIndex === quizQuestions.length - 1;
+        quizNextBtn.querySelector('span').textContent = isLast ? 'Ver Resultado Final' : 'Próxima Pergunta';
+        quizNextBtn.hidden = false;
+      }
+
+      quizConfirmBtn.addEventListener('click', () => {
+        if (selectedOptionIndex === null || questionLocked) return;
+        finalizeAnswer(selectedOptionIndex, false);
+      });
+
+      function renderQuizSummary() {
+        stopQuestionTimer();
+        quizStage.hidden = true;
+        quizSummary.hidden = false;
+
+        const total = quizQuestions.length;
+        const pct = Math.round((quizScore / total) * 100);
+        let rankTitle = 'Nível Inicial — Atenção Redobrada Recomendada';
+        let rankClass = 'rank-warn';
+        let rankDesc = 'Alguns gatilhos de engenharia social ou pressão de tempo passaram despercebidos. Revise o gabarito abaixo para fortalecer sua defesa no dia a dia.';
+
+        if (pct >= 85) {
+          rankTitle = 'Especialista em Prevenção Digital';
+          rankClass = 'rank-high';
+          rankDesc = 'Excelente desempenho! Mesmo sob contagem regressiva, você demonstrou alto senso crítico para barrar golpes digitais.';
+        } else if (pct >= 55) {
+          rankTitle = 'Usuário Atento — Bom Nível de Defesa';
+          rankClass = 'rank-mid';
+          rankDesc = 'Bom resultado! Você identificou a maioria das ameaças, mas vale revisar os detalhes técnicos das questões que escaparam.';
+        }
+
+        const reviewHtml = userAnswers.map((item, i) => {
+          const userLabel = item.selectedIndex !== null
+            ? optionLetters[item.selectedIndex]
+            : 'Sem resposta (tempo esgotado)';
+          return `
+            <li class="review-item ${item.isCorrect ? 'review-ok' : 'review-fail'}">
+              <span class="review-badge">${item.isCorrect ? '✔' : '✖'}</span>
+              <div>
+                <strong>Questão ${i + 1} • ${escapeHtml(item.category)}</strong>
+                <p>${escapeHtml(item.question)}</p>
+                <span class="review-answer-meta">
+                  Sua escolha: <strong>${userLabel}</strong>
+                  ${!item.isCorrect ? ` • Gabarito: <strong>${optionLetters[item.correctIndex]}</strong>` : ''}
+                </span>
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        quizSummary.innerHTML = `
+          <div class="summary-header ${rankClass}">
+            <span class="summary-kicker">DIAGNÓSTICO DO SIMULADO CRONOMETRADO</span>
+            <h3>${rankTitle}</h3>
+            <div class="summary-score-row">
+              <div class="summary-score-circle">
+                <strong>${quizScore}/${total}</strong>
+                <span>${pct}% de acertos</span>
+              </div>
+              <p>${rankDesc}</p>
+            </div>
+          </div>
+
+          <h4>Resumo do seu desempenho por questão:</h4>
+          <ul class="review-list">${reviewHtml}</ul>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-accent" id="share-quiz-btn">Copiar minha pontuação para o grupo</button>
+            <button type="button" class="btn btn-outline-dark" id="restart-quiz-btn">Refazer Simulado</button>
+          </div>
+        `;
+
+        document.getElementById('share-quiz-btn').addEventListener('click', function () {
+          const btn = this;
+          const text =
+            `🛡️ *Simulado de Segurança Digital*\n` +
+            `• *Pontuação:* ${quizScore}/${total} (${pct}%)\n` +
+            `• *Classificação:* ${rankTitle}\n` +
+            `Teste seus reflexos no quiz cronometrado também!`;
+          navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Pontuação copiada! Cole no grupo';
+            setTimeout(() => { btn.textContent = 'Copiar minha pontuação para o grupo'; }, 2600);
+          });
+        });
+
+        document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+          currentQuestionIndex = 0;
+          quizScore = 0;
+          userAnswers.length = 0;
+          quizSummary.hidden = true;
+          quizStage.hidden = false;
+          renderQuizQuestion();
+        });
+      }
+
+      quizNextBtn.addEventListener('click', () => {
+        if (currentQuestionIndex < quizQuestions.length - 1) {
+          currentQuestionIndex++;
+          renderQuizQuestion();
+        } else {
+          renderQuizSummary();
+        }
+      });
+
+      // Controla o timer ao entrar ou sair da aba #quiz
+      onRouteChangeCallback = function (activeTabId) {
+        if (activeTabId === 'quiz') {
+          if (!quizStage.hidden && !questionLocked && !timerInterval) {
+            startQuestionTimer();
+          }
+        } else {
+          stopQuestionTimer();
+        }
+      };
+
+      renderQuizQuestion();
+      route();
+
+      /* =========================================================
+         4. SIMULADOR DE FORÇA DE SENHA
+      ========================================================= */
+      const pwdInput = document.getElementById('pwd-input');
+      const pwdToggle = document.getElementById('pwd-toggle');
+      const pwdMeter = document.getElementById('pwd-meter');
+      const pwdFeedback = document.getElementById('pwd-feedback');
+
+      pwdToggle.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        pwdToggle.textContent = isPwd ? 'Ocultar' : 'Mostrar';
+      });
+
+      pwdInput.addEventListener('input', () => {
+        const v = pwdInput.value;
+        if (!v) {
+          pwdMeter.style.width = '0%';
+          pwdFeedback.textContent = 'Aguardando digitação para análise de complexidade...';
+          return;
+        }
+        let pts = 0;
+        if (v.length >= 8) pts += 20;
+        if (v.length >= 12) pts += 25;
+        if (v.length >= 16) pts += 15;
+        if (/[a-z]/.test(v) && /[A-Z]/.test(v)) pts += 15;
+        if (/\d/.test(v)) pts += 10;
+        if (/[^A-Za-z0-9]/.test(v)) pts += 15;
+        if (/^(1234|senha|admin|qwerty|brasil)/i.test(v)) pts = Math.min(pts, 20);
+
+        pwdMeter.style.width = pts + '%';
+        if (pts < 40) {
+          pwdMeter.style.background = '#A243AC';
+          pwdFeedback.innerHTML = '<strong>Senha fraca:</strong> vulnerável a ataques automatizados. Aumente para pelo menos 14 caracteres misturando palavras e símbolos.';
+        } else if (pts < 75) {
+          pwdMeter.style.background = '#7192BE';
+          pwdFeedback.innerHTML = '<strong>Senha moderada:</strong> boa, mas pode ficar ainda mais segura adicionando mais caracteres ou uma frase-senha.';
+        } else {
+          pwdMeter.style.background = '#1C1C85';
+          pwdFeedback.innerHTML = '<strong>Senha forte:</strong> excelente resistência! Lembre-se de não reutilizá-la em outros sites e ativar o 2FA.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
